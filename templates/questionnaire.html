@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Your Confidential Questionnaire{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <form action="{{ url_for('generate_guidance_page') }}" method="post" class="questionnaire-form">
+        <h2>Tell Us a Little About Your Situation</h2>
+        <p class="subtitle">Your answers are confidential and will only be used to generate your personalized guidance.</p>
+
+        <!-- Start of the two-column grid -->
+        <div class="form-grid">
+            <div class="form-column">
+                <!-- Column 1 Fields -->
+                <div class="form-group">
+                    <label for="age">What is your age?</label>
+                    <input type="number" id="age" name="age" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="substance">Primary substance you're concerned about?</label>
+                    <input type="text" id="substance" name="substance" placeholder="e.g., Alcohol, Opioids" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sleep_hours">Average hours of sleep per night?</label>
+                    <input type="number" id="sleep_hours" name="sleep_hours" step="0.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sleep_quality">How would you describe your sleep quality?</label>
+                    <select id="sleep_quality" name="sleep_quality" required>
+                        <option value="restful">Restful</option>
+                        <option value="interrupted" selected>Interrupted / Restless</option>
+                        <option value="poor">Poor / I can't sleep</option>
+                    </select>
+                </div>
+
+                 <div class="form-group">
+                    <label for="mood">How are you feeling right now?</label>
+                    <select id="mood" name="mood" required>
+                        <option value="hopeful">Hopeful</option>
+                        <option value="okay">Okay</option>
+                        <option value="anxious" selected>Anxious / Stressed</option>
+                        <option value="depressed">Depressed / Sad</option>
+                        <option value="irritable">Irritable / Angry</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-column">
+                <!-- Column 2 Fields -->
+                <div class="form-group">
+                    <label for="support_system">How would you describe your support system?</label>
+                    <select id="support_system" name="support_system" required>
+                        <option value="strong">Strong (family/friends)</option>
+                        <option value="limited">Limited (a few people)</option>
+                        <option value="isolated" selected>Isolated (I feel alone)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="craving_intensity">Rate your current craving intensity:</label>
+                    <div class="range-group">
+                        <input type="range" id="craving_intensity" name="craving_intensity" min="1" max="10" value="5" oninput="this.nextElementSibling.value = this.value">
+                        <output>5</output>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>What are some of your hobbies or interests?</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="hobby1" name="hobbies" value="Music"><label for="hobby1">Music</label>
+                        <input type="checkbox" id="hobby2" name="hobbies" value="Reading"><label for="hobby2">Reading</label>
+                        <input type="checkbox" id="hobby3" name="hobbies" value="Exercise"><label for="hobby3">Exercise</label>
+                        <input type="checkbox" id="hobby4" name="hobbies" value="Movies/TV"><label for="hobby4">Movies/TV</label>
+                        <input type="checkbox" id="hobby5" name="hobbies" value="Gaming"><label for="hobby5">Gaming</label>
+                        <input type="checkbox" id="hobby6" name="hobbies" value="Art/Creativity"><label for="hobby6">Art</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End of the two-column grid -->
+
+        <div class="button-container">
+            <button type="submit" class="btn-primary">
+                Generate My Guidance
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

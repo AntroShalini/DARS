@@ -1,0 +1,118 @@
+/* recovery_ally/static/css/guidance.css */
+/* Styles specifically for the guidance/results page */
+
+.guidance-container {
+    text-align: left; /* Content should be left-aligned */
+}
+
+/* === HEADER STYLING & ANIMATION === */
+.guidance-container h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    /* Staggered animation */
+    opacity: 0;
+    animation: fadeIn 0.8s 0.2s ease-out forwards;
+}
+
+.guidance-container .subtitle {
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    /* Staggered animation */
+    opacity: 0;
+    animation: fadeIn 0.8s 0.4s ease-out forwards;
+}
+
+/* === LOADING MESSAGE ANIMATION === */
+.loading-message {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    padding: 2rem 0;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* === STYLING FOR THE STREAMED MARKDOWN CONTENT === */
+.guidance-content {
+    opacity: 0;
+    /* Content will fade in once streaming starts */
+    animation: fadeIn 0.8s 0.6s ease-out forwards;
+}
+
+.guidance-content h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0eafc;
+}
+
+.guidance-content p, .guidance-content li {
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.guidance-content ul {
+    list-style-type: none; /* Remove default bullets */
+    padding-left: 0;
+}
+
+.guidance-content li {
+    position: relative;
+    padding-left: 25px; /* Make space for custom bullet */
+    margin-bottom: 0.5rem;
+}
+
+/* Custom list bullet points for a modern look */
+.guidance-content li::before {
+    content: '\f058'; /* Font Awesome solid check circle */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--success-color);
+    position: absolute;
+    left: 0;
+    top: 5px;
+}
+
+.guidance-content strong {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+
+/* === SECONDARY BUTTON STYLING & ANIMATION === */
+.btn-secondary {
+    display: none; /* Hidden by default */
+    align-items: center;
+    gap: 10px;
+    background-color: #6c757d;
+    color: var(--light-text-color);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0; /* For fade-in animation */
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Class to trigger the button's appearance */
+.btn-secondary.active {
+    display: inline-flex;
+    animation: fadeIn 0.5s ease forwards;
+}

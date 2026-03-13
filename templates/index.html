@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to DARS{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h2>Take the First Step, Anonymously and Safely</h2>
+    <p>This is a safe space for you to understand your situation better. By answering a few confidential questions, our AI assistant, DARS, can provide you with personalized, supportive guidance to help you on your journey.</p>
+    <a href="{{ url_for('start_questionnaire') }}" class="btn-primary">
+        Get Your Personalized Guidance
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+</div>
+{% endblock %}

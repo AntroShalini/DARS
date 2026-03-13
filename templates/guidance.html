@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Your Personalized Guidance{% endblock %}
+
+{% block content %}
+<div class="content-card guidance-container">
+    <h2>Your Personal Path Forward</h2>
+    <p class="subtitle">Here is some supportive guidance based on what you've shared. This is a journey, and every step counts.</p>
+    
+    <div id="guidance-content">
+        <p class="loading-message"><i>DARS is generating your personalized guidance...</i></p>
+    </div>
+
+    <div class="button-container">
+        <a href="{{ url_for('start_questionnaire') }}" class="btn-secondary" id="start-over-btn">
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+            Start Over
+        </a>
+    </div>
+</div>
+
+<!-- JavaScript to handle the real-time streaming -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const guidanceDiv = document.getElementById('guidance-content');
+        const startOverBtn = document.getElementById('start-over-btn');
+
+        const userData = {{ user_data|tojson }};
+        
+        const params = new URLSearchParams();
+        for (const key in userData) {
+            if (Array.isArray(userData[key])) {
+                userData[key].forEach(value => params.append(key, value));
+            } else {
+                params.append(key, userData[key]);
+            }
+        }
+
+        const streamUrl = `/stream?${params.toString()}`;
+        const eventSource = new EventSource(streamUrl);
+        
+        let fullContent = '';
+        let isFirstMessage = true;
+
+        eventSource.onmessage = function(event) {
+            if (isFirstMessage) {
+                guidanceDiv.innerHTML = ''; // Clear the "loading..." message
+                isFirstMessage = false;
+            }
+            
+            const data = JSON.parse(event.data);
+
+            if (data.error) {
+                fullContent = data.content;
+                eventSource.close();
+            } else {
+                fullContent += data.content;
+            }
+            
+            guidanceDiv.innerHTML = marked.parse(fullContent);
+            // Auto-scroll to keep the latest content in view
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        };
+
+        eventSource.onerror = function(err) {
+            console.error('EventSource failed:', err);
+            if (isFirstMessage) {
+                guidanceDiv.innerHTML = marked.parse("### Connection Error\n\nCould not connect to the streaming service. Please try again.");
+            }
+            eventSource.close();
+            // Use a CSS class to trigger the button's fade-in animation
+            startOverBtn.classList.add('active');
+        };
+    });
+</script>
+{% endblock %}
