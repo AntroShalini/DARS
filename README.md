@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DARS - Drug Addiction Recovery System
 
 > A confidential, AI-powered web application providing supportive, personalized guidance for individuals on their journey to drug addiction recovery.
@@ -88,3 +89,6 @@ With the setup complete, you are ready to run the project.
     **[http://127.0.0.1:5000](http://127.0.0.1:5000)**
 
 The application is now live! To stop the server, go back to the terminal and press `Ctrl + C`.
+=======
+# DARS
+>>>>>>> b8243898b01c88777782f6370a35780f96c4c059
